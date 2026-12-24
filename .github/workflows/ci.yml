@@ -1,0 +1,86 @@
+name: Optimus Watcher CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core-and-ui:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm bundle:android
+      - run: pnpm build
+      - run: pnpm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-ui-dist
+          path: apps/desktop/ui/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-security-engine
+          path: apps/android/app/src/main/assets/security-engine.js
+
+  windows-cef:
+    needs: core-and-ui
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-ui-dist
+          path: apps/desktop/ui/dist
+      - name: Download Prebuilt CEF (Windows 64-bit)
+        shell: pwsh
+        run: |
+          $index = Invoke-RestMethod "https://cef-builds.spotifycdn.com/index.json"
+          $win64 = $index.windows64.versions | Where-Object { $_.channel -eq "stable" } | Select-Object -First 1
+          $file = $win64.files | Where-Object { $_.type -eq "standard" } | Select-Object -First 1
+          Invoke-WebRequest "https://cef-builds.spotifycdn.com/$($file.name)" -OutFile "cef.tar.bz2"
+          mkdir C:\deps\cef_binary_windows64 | Out-Null
+          tar -xjf cef.tar.bz2 -C C:\deps\cef_binary_windows64 --strip-components=1
+      - name: Configure and Build CEF Host
+        working-directory: apps/desktop/cef-host
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCEF_ROOT="C:/deps/cef_binary_windows64"
+          cmake --build build --config Release
+          .\package-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optimus-watcher-windows
+          path: apps/desktop/cef-host/dist-windows
+
+  android-apk:
+    needs: core-and-ui
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-security-engine
+          path: apps/android/app/src/main/assets
+      - name: Build Android Debug APK
+        working-directory: apps/android
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optimus-watcher-android-apk
+          path: apps/android/app/build/outputs/apk/debug/app-debug.apk
+

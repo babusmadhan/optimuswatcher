@@ -1,0 +1,57 @@
+{
+  "name": "@optimus-watcher/desktop-electron",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optimus Watcher real-Chromium desktop browser shell (Electron)",
+  "author": "madhanbabu",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "set OPTIMUS_DEV_URL=http://localhost:5173&& electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.optimuswatcher.desktop",
+    "productName": "Optimus Watcher",
+    "copyright": "Copyright © 2026 madhanbabu",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json",
+      {
+        "from": "../ui/dist",
+        "to": "ui/dist"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "../ui/liveInspector.mjs",
+        "to": "ui/liveInspector.mjs"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": true,
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}
