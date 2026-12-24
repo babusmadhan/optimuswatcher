@@ -1,40 +1,113 @@
-# Optimus Watcher
+<div align="center">
 
-**Browse. Investigate. Understand. Secure.**  
-**Publisher:** `madhanbabu` • **Version:** `0.1.0`
+# 🛡️ Optimus Watcher
 
-Optimus Watcher is a privacy-first, local-first cybersecurity browser and security research workspace. It combines a real Chromium desktop shell (Electron `WebContentsView`), a passive HTTP/TLS/header/cookie inspector, a scope-gated HTTP Repeater, offline JWT & Decoder tools, guided security labs, an AI security assistant with secret redaction, and HTML/PDF reporting.
+**Browse. Investigate. Understand. Secure.**
+
+[![Version](https://img.shields.io/badge/version-0.1.0-06b6d4?style=flat-square)](#)
+[![Publisher](https://img.shields.io/badge/publisher-madhanbabu-8b5cf6?style=flat-square)](#)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-10b981?style=flat-square)](#prerequisites)
+[![Privacy](https://img.shields.io/badge/privacy-local--first-22c55e?style=flat-square)](#security--privacy-guarantees)
+
+*A privacy-first, local-first cybersecurity browser and security research workspace.*
+
+[Features](#key-features) • [Tech Stack](#tech-stack) • [Quick Start](#quick-start-commands) • [How to Use](#how-to-use) • [How to Update](#how-to-update--maintain) • [Roadmap](#project-plan-beta-go-live--roadmap)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **Authorized Use Only:** Optimus Watcher is built for defensive security research, education, and authorized testing. Active replay (**HTTP Repeater**) is strictly gated by registered origin/path scopes and **must only be used against targets you own or have explicit permission to test**.
+
+> [!NOTE]
+> **Privacy by Default (Local-Only Mode):** External Threat Intelligence (`UrlhausProvider`) and Cloud AI (`OpenAiCompatibleProvider`) are **disabled by default**. Cookie values are always masked (`[MASKED]`), sensitive headers are stripped, and secrets (JWTs, Bearer tokens, API keys, passwords) are redacted before any AI preview or export.
 
 ---
 
 ## Key Features
 
 - **Live Browser & Multi-Tab Inspection**: Real Chromium tabs in Electron (`WebContentsView`) with `contextIsolation`, `sandbox: true`, and strict TLS validation (`rejectUnauthorized: true`).
-- **Passive Security Engine**: Evaluates URLs, TLS certificates, HTTP response headers, `Set-Cookie` attributes (with raw cookie values masked), and JS signals into deterministic findings and a heuristic Hygiene Score.
-- **Address Bar Autocomplete & Normalization**: Suggests URLs while typing and defaults bare hostnames to `https://<host>.com` (preserving `localhost`, IPs, and explicit TLDs).
+- **Passive Security Engine**: Evaluates URLs, TLS certificates, HTTP response headers, `Set-Cookie` attributes, and JS signals into deterministic findings and a heuristic Hygiene Score.
+- **Smart Address Bar**: Suggests URLs while typing and defaults bare hostnames to `https://<host>.com` (preserving `localhost`, IP addresses, and explicit TLDs).
 - **Scope-Gated HTTP Repeater & History**: Manual HTTP request replay (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`) enforced by main-process scope registration, SSRF IP blocking, 128 KB response truncation, and `Set-Cookie` masking.
-- **Offline Tools**:
+- **Offline Security Tools**:
   - **Decoder / Encoder**: Base64, URL, HTML, Hex, and SHA-256 (100% local).
   - **JWT Analyzer**: Offline header/payload decoding and claim hygiene checks (`alg: none`, expiry, missing `exp`).
-- **AI Security Assistant**: Deterministic offline explanations by default; optional **Cloud Opt-In** (`OpenAiCompatibleProvider`) gated by explicit user consent and automatic secret redaction (Bearer tokens, JWTs, API keys, cookies, passwords).
+- **AI Security Assistant**: Deterministic offline explanations by default; optional **Cloud Opt-In** gated by explicit user approval and secret redaction.
 - **Threat Intelligence**: Local indicator matching (`LocalIndicatorProvider`) plus opt-in `UrlhausProvider`.
 - **Guided Labs & Learn Hub**: Interactive checklists for OWASP Juice Shop, DVWA, and WebGoat (with scoped `allowPrivate` lab support), tutorials, tab guide, and an interactive product tour.
 - **Research Projects & Exports**: Pinned redacted evidence, investigation notes, false-positive filtering, JSON export, Bug-Bounty & Standard HTML reports, and Electron PDF export.
-- **Privacy by Default**: **Local-Only Mode** is enabled by default; workspace state is encrypted via OS DPAPI (`safeStorage`) in Electron or stored locally in the browser.
 
 ---
 
-## Tech Stack Used
+## Tech Stack
 
 | Layer | Technologies |
 |---|---|
-| **Monorepo & Tooling** | `pnpm` workspaces (`pnpm@9.15.4`), TypeScript `5.7.3`, Node.js `>=20`, Vitest `3.0.5` |
+| **Monorepo & Tooling** | `pnpm@9.15.4` workspaces, TypeScript `5.7.3`, Node.js `>=20`, Vitest `3.0.5` |
 | **Desktop UI** | React, TypeScript, Vite `6.4.6`, Tailwind CSS, `lucide-react` |
 | **Desktop Shell (Primary)** | Electron `35.0.0` (`WebContentsView`, `safeStorage` DPAPI encryption, `electron-builder` NSIS) |
 | **Desktop Shell (Native C++)** | Windows CEF C++ / CMake host (`apps/desktop/cef-host`) |
 | **Standalone Web Server** | Node.js HTTP server (`apps/web/server.mjs`) with loopback token auth (`X-Optimus-Token`) |
 | **Mobile (Android)** | Kotlin + Jetpack Compose + Mozilla GeckoView (`apps/android`) |
 | **Core Packages** | `@optimus-watcher/security-engine`, `ai-assistant`, `report-generator`, `storage` (`node:sqlite`), `threat-intelligence`, `connectors`, `shared-types` |
+
+---
+
+## Quick Start Commands
+
+### Prerequisites
+- **Node.js** `>= 20.0.0`
+- **pnpm** `9.15.4` (`corepack enable`)
+
+### 1. Install, Test & Build
+```powershell
+# Install workspace dependencies
+pnpm install
+
+# Run all unit & integration tests (73 tests)
+pnpm -r test
+
+# Typecheck all packages & UI
+pnpm -r typecheck
+
+# Build all packages & production UI bundle
+pnpm -r build
+```
+
+### 2. Run the App
+```powershell
+# Launch Desktop App (Electron + real Chromium WebContentsView)
+pnpm start:desktop
+
+# Launch UI in Vite Dev Mode
+pnpm dev:ui
+
+# Launch Standalone Web Server (requires `pnpm -r build` first; opens at http://127.0.0.1:4173)
+node apps/web/server.mjs
+```
+
+### 3. Package Installers & Bundles
+```powershell
+# Build Windows NSIS installer (.exe in apps/desktop/electron/dist-installer/)
+pnpm --filter @optimus-watcher/desktop-electron dist:win
+
+# Bundle security-engine for Android GeckoView
+pnpm bundle:android
+```
+
+> [!WARNING]
+> **Windows SmartScreen Notice:** Because `signExecutable` is currently `false` in `apps/desktop/electron/package.json`, unsigned `.exe` builds will trigger a Windows SmartScreen prompt on first launch (*More info → Run anyway*). Add a code-signing certificate before wide public distribution.
+
+---
+
+## Security & Privacy Guarantees
+
+- **Strict TLS**: `rejectUnauthorized: true` and Electron `certificate-error` always reject untrusted certificates.
+- **No Raw Credential Storage**: Cookie values, `Authorization`, `Set-Cookie`, and `Proxy-Authorization` headers are stripped or masked at capture time.
+- **SSRF Protection**: Blocks loopback, RFC1918, link-local (`169.254.0.0/16`), CGNAT, and IPv4-mapped IPv6 targets unless explicitly enabled for a local **Labs** scope.
+- **IPC Isolation**: Content `WebContentsView` instances run sandboxed with `preload: undefined`; main-process IPC validates `event.sender` and `mainFrame`.
 
 ---
 
@@ -66,84 +139,37 @@ optimus-watcher/
 
 ## How to Use
 
-### 1. Prerequisites
-- **Node.js** `>= 20.0.0`
-- **pnpm** `9.15.4` (`corepack enable`)
-
-### 2. Install, Test & Build
-```powershell
-pnpm install
-pnpm -r test
-pnpm -r typecheck
-pnpm -r build
-```
-
-### 3. Run the Application
-
-- **Desktop App (Electron + Chromium)**:
-  ```powershell
-  pnpm start:desktop
-  ```
-- **Development UI (Vite Dev Server)**:
-  ```powershell
-  pnpm dev:ui
-  ```
-- **Standalone Web Server** (after `pnpm -r build`):
-  ```powershell
-  node apps/web/server.mjs
-  ```
-  Opens at `http://127.0.0.1:4173`.
-- **Build Windows Installer (`.exe`)**:
-  ```powershell
-  pnpm --filter @optimus-watcher/desktop-electron dist:win
-  ```
-  Output is generated in `apps/desktop/electron/dist-installer/`.
-- **Bundle Security Engine for Android**:
-  ```powershell
-  pnpm bundle:android
-  ```
-
-### 4. Basic Workflow
 1. **Inspect a Target**: Type a domain or URL in the top address bar (e.g., `example` auto-completes to `https://example.com`) and click **Scan Live**.
-2. **Review Findings**: Check **Security Overview**, **TLS & Certificates**, **HTTP Inspector**, **Security Headers**, **Cookie Analyzer**, and **Findings**.
-3. **Manual Replay**: In **HTTP Repeater**, authorize a target origin/path scope first, then send manual requests.
-4. **Practice Locally**: Use **Labs** to spin up a scoped `allowPrivate` lab session for local Juice Shop, DVWA, or WebGoat instances.
+2. **Review Findings**: Inspect **Security Overview**, **TLS & Certificates**, **HTTP Inspector**, **Security Headers**, **Cookie Analyzer**, and **Findings**.
+3. **Manual Replay**: In **HTTP Repeater**, click **Authorize Scope** for an origin/path first, then send manual requests.
+4. **Practice Locally**: Use **Labs** to create a scoped `allowPrivate` session for local OWASP Juice Shop, DVWA, or WebGoat instances.
 5. **Export Reports**: In **Research Projects**, pin redacted evidence, add notes, and export **HTML** (Standard or Bug-Bounty), **JSON**, or **PDF** (Electron).
 
 ---
 
 ## How to Update & Maintain
 
-- **Update UI or Inspection Logic**: Edit `apps/desktop/ui/src/App.tsx` or `apps/desktop/ui/liveInspector.mjs`, then run `pnpm --filter @optimus-watcher/desktop-ui test` and `pnpm --filter @optimus-watcher/desktop-ui build`.
-- **Add/Modify Security Rules**: Update analyzers in `packages/security-engine/src/`, add unit tests in `packages/security-engine/src/__tests__/`, and run `pnpm --filter @optimus-watcher/security-engine build`.
-- **Update Dependencies**:
-  ```powershell
-  pnpm update -r
-  pnpm -r test
-  pnpm -r typecheck
-  pnpm -r build
-  ```
-- **Database Schema Updates**: Add incremental SQL migrations in `database/migrations/` and keep `packages/storage/src/sqlite-repository.ts` aligned.
-- **Release Versioning**: Bump `"version"` in root `package.json` and `apps/desktop/electron/package.json`, rebuild with `pnpm -r build`, and regenerate the installer with `pnpm --filter @optimus-watcher/desktop-electron dist:win`.
+```powershell
+# Update dependencies across all workspace packages
+pnpm update -r
+
+# Re-verify everything after any change
+pnpm -r test
+pnpm -r typecheck
+pnpm -r build
+```
+
+- **UI or Inspector Changes**: Edit `apps/desktop/ui/src/App.tsx` or `apps/desktop/ui/liveInspector.mjs`, then run `pnpm --filter @optimus-watcher/desktop-ui test` and `build`.
+- **Security Rules**: Update analyzers in `packages/security-engine/src/` and add tests in `packages/security-engine/src/__tests__/`.
+- **Database Migrations**: Add incremental SQL files in `database/migrations/` and keep `packages/storage/src/sqlite-repository.ts` aligned.
+- **Release Versioning**: Bump `"version"` in root `package.json` and `apps/desktop/electron/package.json`, run `pnpm -r build`, and rebuild the Windows installer (`dist:win`).
 
 ---
 
-## Project Plan: Beta Testing, Go-Live & Roadmap
+## Project Plan: Beta, Go-Live & Roadmap
 
-### Phase 1: Beta Testing (`v0.1.0-beta`)
-- Publish source to GitHub and upload `Optimus Watcher Setup 0.1.0.exe` + SHA-256 checksum to **GitHub Releases**.
-- Onboard 10–20 beta testers (security learners, web developers, QA testers) to test **Scan Live**, **HTTP Repeater**, **Labs**, and **HTML/PDF Exports** on Windows.
-- Collect feedback on network/proxy edge cases, SmartScreen warnings (until code-signing is added), and UX friction.
-
-### Phase 2: Public Go-Live (`v0.1.0`)
-- Add `LICENSE` (e.g., MIT/Apache-2.0) and `SECURITY.md`.
-- Ship a 1-page landing site (GitHub Pages / Cloudflare Pages) with feature highlights, screenshots, and direct download links.
-- Share launch demos on GitHub (`awesome-security`, `awesome-appsec`), Reddit (`r/netsec`, `r/bugbounty`, `r/webdev`), Hacker News (`Show HN`), Dev.to, and short YouTube walkthroughs.
-
-### Phase 3: Post-Launch Roadmap (`v0.2.0+`)
-- Wire `SqliteResearchRepository` directly into Electron main process for large project/finding histories.
-- Code-sign the Windows NSIS installer to eliminate SmartScreen prompts.
-- Add optional OWASP ZAP daemon integration behind the existing scope gate.
-- Expand **Learn** & **Labs** with additional interactive security challenges.
-#   o p t i m u s w a t c h e r  
- 
+| Phase | Milestone | Key Actions |
+|---|---|---|
+| **Phase 1** | **Beta Testing (`v0.1.0-beta`)** | Push to GitHub, publish `Optimus Watcher Setup 0.1.0.exe` + SHA-256 on GitHub Releases, test with 10–20 security learners & devs. |
+| **Phase 2** | **Public Go-Live (`v0.1.0`)** | Add `LICENSE` & `SECURITY.md`, launch 1-page landing site, share demo videos on GitHub, Reddit (`r/netsec`, `r/bugbounty`), Hacker News (`Show HN`), and YouTube. |
+| **Phase 3** | **Post-Launch (`v0.2.0+`)** | Wire `SqliteResearchRepository` into Electron main process, code-sign Windows installer, add optional OWASP ZAP daemon execution, expand Labs. |
