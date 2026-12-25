@@ -59,13 +59,27 @@ jobs:
         shell: pwsh
         run: |
           $ProgressPreference = 'SilentlyContinue'
-          $url = "https://cef-builds.spotifycdn.com/${{ steps.cef-meta.outputs.cef_file }}"
-          curl.exe -fsSL "$url" -o cef.tar.bz2
+          $fileName = "${{ steps.cef-meta.outputs.cef_file }}"
+          $url = "https://cef-builds.spotifycdn.com/$fileName"
+          Write-Host "Downloading $url ..."
+          curl.exe -fsSL --retry 3 --connect-timeout 30 "$url" -o "$fileName"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          mkdir C:\deps\cef_binary_windows64 -Force | Out-Null
-          tar -xjf cef.tar.bz2 -C C:\deps\cef_binary_windows64 --strip-components=1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Remove-Item cef.tar.bz2 -Force
+          Write-Host "Download complete. Extracting..."
+          $tmp = "C:\deps\_cef_tmp"
+          New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+          New-Item -ItemType Directory -Path "C:\deps\cef_binary_windows64" -Force | Out-Null
+          if (Get-Command 7z -ErrorAction SilentlyContinue) {
+            7z x "$fileName" -so | 7z x -aoa -si -ttar "-o$tmp" | Out-Null
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $inner = Get-ChildItem -Path $tmp -Directory | Select-Object -First 1
+            Move-Item "$($inner.FullName)\*" "C:\deps\cef_binary_windows64\" -Force
+            Remove-Item $tmp -Recurse -Force
+          } else {
+            tar -xf "$fileName" -C C:\deps\cef_binary_windows64 --strip-components=1
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Remove-Item "$fileName" -Force
+          Write-Host "Extraction complete."
       - name: Configure and Build CEF Host
         working-directory: apps/desktop/cef-host
         shell: pwsh
