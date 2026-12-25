@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/babusmadhan/optimuswatcher/security/advisories/new
+    about: Do not disclose vulnerabilities in public issues. Use private vulnerability reporting.
+  - name: Questions and ideas
+    url: https://github.com/babusmadhan/optimuswatcher/discussions
+    about: Ask questions or discuss feature ideas with the community.
+  - name: Beta testing guide
+    url: https://github.com/babusmadhan/optimuswatcher/blob/main/docs/BETA_TESTING.md
+    about: Read the public beta guide before testing.

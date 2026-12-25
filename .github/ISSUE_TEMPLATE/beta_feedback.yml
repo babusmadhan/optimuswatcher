@@ -1,0 +1,56 @@
+name: Beta feedback
+description: Share structured feedback from testing a beta build.
+title: "[Beta feedback]: "
+labels: ["beta-feedback", "triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Beta version / commit
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area tested
+      options:
+        - Installation and startup
+        - Browser navigation and tabs
+        - Security inspection
+        - HTTP Repeater
+        - Offline tools
+        - AI assistant
+        - Threat intelligence
+        - Labs
+        - Reports and exports
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Worked as expected
+        - Worked with limitations
+        - Failed
+        - Could not test
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What happened?
+      validations:
+        required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What should we improve?
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Confirmation
+      options:
+        - label: I used a local lab or an authorized test target and removed sensitive data.
+          required: true

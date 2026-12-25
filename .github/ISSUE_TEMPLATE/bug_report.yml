@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a reproducible problem in Optimus Watcher.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include passwords, tokens, cookies, private browsing data, or data from systems you do not own. Report security vulnerabilities privately using SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Optimus Watcher version
+      placeholder: "e.g. 0.1.0-beta.1 or commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "e.g. Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Node.js / pnpm versions (if running from source)
+      placeholder: "Node 20.x, pnpm 9.15.4"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a local lab or an authorized target. Remove sensitive values.
+      placeholder: "1. Open ... 2. Select ... 3. Observe ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Redact tokens, cookies, IPs/domains if sensitive, personal data, and local file paths.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I tested only against systems I own or am authorized to test.
+          required: true
+        - label: I removed secrets and personal data from this report.
+          required: true

@@ -1,0 +1,34 @@
+# Suggested labels. Apply using the GitHub CLI commands in docs/GITHUB_COMMUNITY_SETUP.md.
+- name: bug
+  color: "d73a4a"
+  description: "Something is not working"
+- name: security
+  color: "b60205"
+  description: "Security-related issue; do not use for vulnerability disclosure"
+- name: feature-request
+  color: "a2eeef"
+  description: "Proposed product improvement"
+- name: beta-feedback
+  color: "0e8a16"
+  description: "Feedback from public beta testing"
+- name: documentation
+  color: "0075ca"
+  description: "Documentation improvements"
+- name: ui-ux
+  color: "c5def5"
+  description: "User interface and experience"
+- name: performance
+  color: "fbca04"
+  description: "Performance or resource usage"
+- name: good first issue
+  color: "7057ff"
+  description: "Suitable for a first contribution"
+- name: help wanted
+  color: "008672"
+  description: "Maintainer welcomes community help"
+- name: triage
+  color: "ededed"
+  description: "Needs maintainer review"
+- name: wontfix
+  color: "ffffff"
+  description: "Will not be addressed"
