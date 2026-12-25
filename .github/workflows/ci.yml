@@ -33,21 +33,39 @@ jobs:
   windows-cef:
     needs: core-and-ui
     runs-on: windows-2022
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: desktop-ui-dist
           path: apps/desktop/ui/dist
-      - name: Download Prebuilt CEF (Windows 64-bit)
+      - name: Resolve latest stable CEF version
+        id: cef-meta
         shell: pwsh
         run: |
           $index = Invoke-RestMethod "https://cef-builds.spotifycdn.com/index.json"
           $win64 = $index.windows64.versions | Where-Object { $_.channel -eq "stable" } | Select-Object -First 1
           $file = $win64.files | Where-Object { $_.type -eq "standard" } | Select-Object -First 1
-          Invoke-WebRequest "https://cef-builds.spotifycdn.com/$($file.name)" -OutFile "cef.tar.bz2"
-          mkdir C:\deps\cef_binary_windows64 | Out-Null
+          "cef_file=$($file.name)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+      - name: Cache Prebuilt CEF (Windows 64-bit)
+        id: cache-cef
+        uses: actions/cache@v4
+        with:
+          path: C:\deps\cef_binary_windows64
+          key: cef-win64-${{ steps.cef-meta.outputs.cef_file }}
+      - name: Download and Extract Prebuilt CEF (Windows 64-bit)
+        if: steps.cache-cef.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $url = "https://cef-builds.spotifycdn.com/${{ steps.cef-meta.outputs.cef_file }}"
+          curl.exe -fsSL "$url" -o cef.tar.bz2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          mkdir C:\deps\cef_binary_windows64 -Force | Out-Null
           tar -xjf cef.tar.bz2 -C C:\deps\cef_binary_windows64 --strip-components=1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item cef.tar.bz2 -Force
       - name: Configure and Build CEF Host
         working-directory: apps/desktop/cef-host
         shell: pwsh
