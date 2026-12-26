@@ -4,6 +4,8 @@ project(optimus_watcher_cef_host LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+option(USE_SANDBOX "Enable the CEF sandbox" OFF)
+
 # Point CEF_ROOT to the extracted prebuilt CEF standard distribution:
 # e.g. -DCEF_ROOT="C:/deps/cef_binary_windows64"
 if(NOT DEFINED CEF_ROOT)
