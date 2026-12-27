@@ -5,7 +5,7 @@
 **Browse. Investigate. Understand. Secure.**
 
 [![Version](https://img.shields.io/badge/version-0.1.0-06b6d4?style=flat-square)](#)
-[![Publisher](https://img.shields.io/badge/publisher-madhanbabu-8b5cf6?style=flat-square)](#)
+[![Publisher](https://img.shields.io/badge/publisher-madhanbabu-8b5cf6?style=flat-square)](https://madhanbabus.com/)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-10b981?style=flat-square)](#prerequisites)
 [![Privacy](https://img.shields.io/badge/privacy-local--first-22c55e?style=flat-square)](#security--privacy-guarantees)
 

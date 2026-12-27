@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="Optimus Watcher is an open-source, privacy-first cybersecurity browser and research workspace. Join the public beta." />
+  <meta property="og:title" content="Optimus Watcher — Public Beta" />
+  <meta property="og:description" content="Browse. Investigate. Understand. Secure." />
+  <title>Optimus Watcher — Public Beta</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <img src="./logo.svg" alt="Optimus Watcher logo" class="brand-logo" />
+      <span>OPTIMUS <b>WATCHER</b></span>
+    </a>
+    <div class="header-actions">
+      <button
+        id="theme-toggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Toggle light or dark mode"
+        aria-pressed="false"
+      >
+        <span id="theme-icon" aria-hidden="true">☀️</span>
+        <span id="theme-label">Light</span>
+      </button>
+      <button
+        id="menu-toggle"
+        class="icon-btn menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        ☰
+      </button>
+    </div>
+    <nav id="site-nav" class="site-nav">
+      <a href="#features">Features</a>
+      <a href="#how-to-use">How to Use</a>
+      <a href="#modules">Sections</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#testing">Beta</a>
+      <a href="https://madhanbabus.com/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+      <a href="https://github.com/babusmadhan/optimuswatcher">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">OPEN-SOURCE COMMUNITY PROJECT · PUBLIC BETA</p>
+        <h1>Browse.<br /><em>Investigate.</em><br />Understand. Secure.</h1>
+        <p class="lead">
+          A privacy-first cybersecurity browser and research workspace for security learners, ethical hackers, developers and researchers.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://github.com/babusmadhan/optimuswatcher/releases">Explore releases ↗</a>
+          <a class="btn secondary" href="https://github.com/babusmadhan/optimuswatcher/issues/new?template=beta_tester_signup.yml">Join beta testing</a>
+        </div>
+        <p class="muted small">
+          Early beta. Platform availability and feature completeness vary by release. Read release notes before installing.
+        </p>
+      </div>
+      <div class="orb" aria-hidden="true">
+        <div class="core">
+          <img src="./logo.svg" alt="" class="core-logo" />
+          <small>SECURITY WORKSPACE</small>
+        </div>
+        <span class="float f1">TLS INSPECTION<br /><b>READY TO TEST</b></span>
+        <span class="float f2">HTTP ANALYSIS<br /><b>AUTHORIZED SCOPE</b></span>
+        <span class="float f3">AI ASSISTANT<br /><b>PRIVACY CONTROLS</b></span>
+      </div>
+    </section>
+
+    <div class="strip">OPEN SOURCE · COMMUNITY TESTED · PRIVACY CONSCIOUS · BUILT IN PUBLIC</div>
+
+    <section id="features">
+      <p class="eyebrow">ONE WORKSPACE, MULTIPLE WORKFLOWS</p>
+      <h2>Security research, organized.</h2>
+      <p class="muted">
+        Explore capabilities documented for the project. Availability may differ between builds; consult the current release notes.
+      </p>
+      <div class="grid">
+        <article>
+          <i>⌁</i>
+          <h3>Web security inspection</h3>
+          <p>Review HTTP security headers, TLS/certificate information and cookie attributes.</p>
+        </article>
+        <article>
+          <i>⇄</i>
+          <h3>HTTP request analysis</h3>
+          <p>Inspect and replay requests within explicitly authorized target scopes.</p>
+        </article>
+        <article>
+          <i>⌘</i>
+          <h3>Offline utilities</h3>
+          <p>Use supported encoding, hashing and token-inspection utilities with sample data.</p>
+        </article>
+        <article>
+          <i>✳</i>
+          <h3>AI-assisted explanations</h3>
+          <p>Explore privacy controls, secret redaction and explicit cloud opt-in where supported.</p>
+        </article>
+        <article>
+          <i>◎</i>
+          <h3>Threat intelligence</h3>
+          <p>Investigate supported indicators through configured integrations.</p>
+        </article>
+        <article>
+          <i>▤</i>
+          <h3>Security reporting</h3>
+          <p>Organize findings and export supported report formats.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-to-use">
+      <p class="eyebrow">WORKFLOW GUIDE</p>
+      <h2>How to use Optimus Watcher.</h2>
+      <p class="muted">
+        Go from opening a target URL to exporting a redacted security research report in four clear steps.
+      </p>
+      <div class="steps">
+        <article>
+          <b>STEP 01</b>
+          <h3>Scan a target</h3>
+          <p>Enter any website or domain in the address bar (bare names default to <code>.com</code>) and click <strong>Scan Live</strong>.</p>
+        </article>
+        <article>
+          <b>STEP 02</b>
+          <h3>Inspect telemetry</h3>
+          <p>Review TLS certificates, response headers, masked cookies, and deterministic findings in one dashboard.</p>
+        </article>
+        <article>
+          <b>STEP 03</b>
+          <h3>Replay &amp; practice</h3>
+          <p>Authorize a strict origin/path scope in <strong>HTTP Repeater</strong> or launch local training apps in <strong>Labs</strong>.</p>
+        </article>
+        <article>
+          <b>STEP 04</b>
+          <h3>Pin &amp; export</h3>
+          <p>Pin redacted evidence, add notes, and export Bug-Bounty HTML, Standard HTML, JSON, or PDF reports.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="modules" class="band">
+      <p class="eyebrow">INSIDE THE WORKSPACE</p>
+      <h2>Purpose of each section.</h2>
+      <p class="muted">
+        Every tab in Optimus Watcher has a dedicated role in passive inspection, manual testing, learning, and reporting.
+      </p>
+      <div class="grid">
+        <article>
+          <span class="tag">BROWSER</span>
+          <h3>Browser Home &amp; Live Browser</h3>
+          <p>Quick-launch targets with URL autocomplete and browse multiple isolated tabs side-by-side with live security telemetry.</p>
+        </article>
+        <article>
+          <span class="tag">INSPECT</span>
+          <h3>Security Overview &amp; Findings</h3>
+          <p>Calculates a heuristic Hygiene Score, severity breakdown, and rule-based findings with false-positive filtering.</p>
+        </article>
+        <article>
+          <span class="tag">INSPECT</span>
+          <h3>URL Analysis &amp; Threat Intel</h3>
+          <p>Breaks down scheme, host, port, and path heuristics, and checks local indicators (plus opt-in URLhaus).</p>
+        </article>
+        <article>
+          <span class="tag">INSPECT</span>
+          <h3>TLS, HTTP &amp; Security Headers</h3>
+          <p>Inspects certificate trust, validity, cipher protocol, response headers, and checks CSP, HSTS, XFO, and more.</p>
+        </article>
+        <article>
+          <span class="tag">INSPECT</span>
+          <h3>Cookie Analyzer</h3>
+          <p>Audits <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>, and persistence flags while masking raw cookie values.</p>
+        </article>
+        <article>
+          <span class="tag">TOOLS</span>
+          <h3>HTTP Repeater</h3>
+          <p>Manually replay HTTP requests only after explicit scope authorization, with SSRF blocking and 128 KB response caps.</p>
+        </article>
+        <article>
+          <span class="tag">TOOLS</span>
+          <h3>Decoder &amp; JWT Analyzer</h3>
+          <p>100% offline Base64, URL, HTML, Hex, SHA-256 transforms and local JWT header/claim decoding (no signature bypass).</p>
+        </article>
+        <article>
+          <span class="tag">TOOLS</span>
+          <h3>AI Security Assistant</h3>
+          <p>Generates offline deterministic explanations by default, with secret redaction and explicit opt-in for Cloud AI.</p>
+        </article>
+        <article>
+          <span class="tag">WORKSPACE</span>
+          <h3>Labs, Learn, Projects &amp; Settings</h3>
+          <p>Practice on Juice Shop/DVWA/WebGoat, follow guided tutorials, export reports, and enforce Local-Only mode.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <p class="eyebrow">TEST ON YOUR PLATFORM</p>
+      <h2>One project. Platform-specific releases.</h2>
+      <div class="grid">
+        <article>
+          <i>▣</i>
+          <h3>Windows</h3>
+          <p>Check release notes for supported versions, installer status and known issues.</p>
+          <a href="https://github.com/babusmadhan/optimuswatcher/releases">Check releases ↗</a>
+        </article>
+        <article>
+          <i>◈</i>
+          <h3>Linux</h3>
+          <p>Linux availability depends on a verified build and packaging workflow.</p>
+          <a href="https://github.com/babusmadhan/optimuswatcher/releases">Check releases ↗</a>
+        </article>
+        <article>
+          <i>▯</i>
+          <h3>Android</h3>
+          <p>APK availability depends on successful signing, installation and device validation.</p>
+          <a href="https://github.com/babusmadhan/optimuswatcher/releases">Check releases ↗</a>
+        </article>
+      </div>
+      <p class="warning">
+        Release integrity: verify the SHA-256 checksum for every artifact. Never assume a platform is ready because source code or a workflow exists.
+      </p>
+    </section>
+
+    <section id="testing">
+      <p class="eyebrow">HELP SHAPE THE PROJECT</p>
+      <h2>Become a beta tester in four steps.</h2>
+      <div class="steps">
+        <article>
+          <b>01</b>
+          <h3>Read the guide</h3>
+          <p>Review prerequisites, supported platforms and known issues.</p>
+        </article>
+        <article>
+          <b>02</b>
+          <h3>Install safely</h3>
+          <p>Use an official release asset and verify its checksum.</p>
+        </article>
+        <article>
+          <b>03</b>
+          <h3>Try a mission</h3>
+          <p>Use sample data, a local lab or an authorized target.</p>
+        </article>
+        <article>
+          <b>04</b>
+          <h3>Share feedback</h3>
+          <p>Report reproducible bugs and suggest improvements.</p>
+        </article>
+      </div>
+      <p>
+        <a class="btn" href="https://github.com/babusmadhan/optimuswatcher/issues/new?template=beta_tester_signup.yml">Join the beta community ↗</a>
+      </p>
+    </section>
+
+    <section class="warning">
+      <h2>Learn and test responsibly.</h2>
+      <p>
+        Use Optimus Watcher only on systems, applications and networks you own or have explicit permission to assess. Do not test random public targets. Never submit credentials, API keys, session cookies, private customer data or unredacted logs in public issues. Report security vulnerabilities privately.
+      </p>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">BUILT IN PUBLIC. IMPROVED BY THE COMMUNITY.</p>
+      <h2>Help us build a better security workspace.</h2>
+      <p class="muted">Explore the source, test available builds, report issues and contribute.</p>
+      <div class="hero-actions center">
+        <a class="btn" href="https://github.com/babusmadhan/optimuswatcher">View source on GitHub ↗</a>
+        <a class="btn secondary" href="https://github.com/babusmadhan/optimuswatcher/discussions">Join discussions ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="./logo.svg" alt="" class="footer-logo" />
+    OPTIMUS WATCHER · Open-source cybersecurity research workspace ·
+    <a href="https://github.com/babusmadhan/optimuswatcher/blob/main/SECURITY.md">Security</a> ·
+    <a href="https://github.com/babusmadhan/optimuswatcher/blob/main/LICENSE">License</a>
+    <p>© <span id="year"></span> Optimus Watcher contributors · Publisher: <a href="https://madhanbabus.com/" target="_blank" rel="noopener noreferrer">madhanbabu</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

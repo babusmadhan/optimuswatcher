@@ -1,0 +1,44 @@
+name: Join the public beta
+description: Register interest in testing. This creates a public issue; do not include private contact details.
+title: "[Beta Tester] "
+labels: ["beta-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Do not include email, phone, passwords, tokens, private URLs, customer data or sensitive information.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform you want to test
+      options: [Windows, Linux, Android, More than one platform]
+    validations:
+      required: true
+  - type: dropdown
+    id: experience
+    attributes:
+      label: Your experience
+      options: [Student / learner, Developer, Ethical hacker / bug bounty researcher, Security professional / researcher, Open-source contributor, Other]
+    validations:
+      required: true
+  - type: checkboxes
+    id: interests
+    attributes:
+      label: What would you like to test?
+      options:
+        - label: Installation and first-run experience
+        - label: Browser and security inspection
+        - label: HTTP analysis and scope controls
+        - label: Offline utilities
+        - label: AI privacy controls
+        - label: Reports and exports
+        - label: Documentation and accessibility
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Responsible testing
+      options:
+        - label: I will test only on systems I own or have explicit permission to assess.
+          required: true
+        - label: I understand this is early beta software and will read the release notes.
+          required: true
