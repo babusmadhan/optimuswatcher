@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Optimus Watcher real-Chromium desktop browser shell (Electron)",
-  "author": "madhanbabu",
+  "author": {
+    "name": "madhanbabu",
+    "url": "https://madhanbabus.com/"
+  },
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",

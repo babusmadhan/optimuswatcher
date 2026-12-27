@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "AI-assisted cybersecurity browser and research workspace",
-  "author": "madhanbabu",
+  "author": {
+    "name": "madhanbabu",
+    "url": "https://madhanbabus.com/"
+  },
   "packageManager": "pnpm@9.15.4",
   "scripts": {
     "build": "pnpm -r build",
